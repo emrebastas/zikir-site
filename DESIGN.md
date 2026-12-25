@@ -1,4 +1,4 @@
-# Zikir sitesi: tasarım kararları
+# Amberlume sitesi: tasarım kararları
 
 Kaynak uygulamanın kendisi: gece zümrüdü zemin, kehribar taneler, imame ve püskül. Başka sitelerle karşılaştırma yapılmadı.
 
