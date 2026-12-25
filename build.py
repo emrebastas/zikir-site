@@ -29,13 +29,13 @@ HOME = {
                ('Pro adds comfort', 'More widgets, reminders for all five prayers, your whole history and close-up beads. Pay monthly, yearly or once.')]),
     'tr': dict(
         title='Amberlume: iPhone için sakin bir zikirmatik',
-        desc='iPhone’unda tesbih. Reklam yok, hesap yok, internetsiz çalışır.',
-        h1='Tesbihin, <span class="keep">tane tane</span> elinde',
+        desc='iPhone’unda tespih. Reklam yok, hesap yok, internetsiz çalışır.',
+        h1='Tespihin, <span class="keep">tane tane</span> elinde',
         lead='Amberlume, iPhone için sakin bir zikirmatik. Reklam yok, hesap yok, internetsiz çalışır.',
         soon='Yakında App Store’da', tap='Saymak için dokun', label='Saymak için dokun: bir Sübhânallâh',
         facts=[('İbadet hep ücretsiz', 'Sayaç, namaz sonrası tesbihat, hazır zikirler ve namaz vakitleri için para ödemezsin.'),
                ('Sende kalır', 'Sayıların, geçmişin ve şehrin cihazında durur. Bize hiç ulaşmaz.'),
-               ('Pro konfor ekler', 'Daha çok widget, beş vaktin hepsine hatırlatma, bütün geçmişin ve yakın plan tesbih. Aylık, yıllık ya da bir kez ödersin.')]),
+               ('Pro konfor ekler', 'Daha çok widget, beş vaktin hepsine hatırlatma, bütün geçmişin ve yakın plan tespih. Aylık, yıllık ya da bir kez ödersin.')]),
 }
 
 TEXT = {
