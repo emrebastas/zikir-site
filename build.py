@@ -25,7 +25,7 @@ HOME = {
         lead='Amberlume is a calm dhikr counter for iPhone. No ads, no account, and it works offline.',
         soon='Coming soon on the App Store', tap='Tap to count', label='Tap to count one Subhanallah',
         facts=[('Worship is always free', 'The counter, the tesbihat after prayer, the ready dhikrs and prayer times cost nothing.'),
-               ('It stays with you', 'Your counts, history and city are kept on your device. We never receive them.'),
+               ('It stays with you', 'Your counts, history and selected city stay on your device and, if enabled, in your own iCloud account. We never receive them.'),
                ('Pro adds comfort', 'More widgets, reminders for all five prayers, your whole history and close-up beads. Pay monthly, yearly or once.')]),
     'tr': dict(
         title='Amberlume: iPhone için sakin bir zikirmatik',
@@ -34,23 +34,26 @@ HOME = {
         lead='Amberlume, iPhone için sakin bir zikirmatik. Reklam yok, hesap yok, internetsiz çalışır.',
         soon='Yakında App Store’da', tap='Saymak için dokun', label='Saymak için dokun: bir Sübhânallâh',
         facts=[('İbadet hep ücretsiz', 'Sayaç, namaz sonrası tesbihat, hazır zikirler ve namaz vakitleri için para ödemezsin.'),
-               ('Sende kalır', 'Sayıların, geçmişin ve şehrin cihazında durur. Bize hiç ulaşmaz.'),
+               ('Sende kalır', 'Sayıların, geçmişin ve seçtiğin şehir cihazında ve açıksa kendi iCloud hesabında kalır. Bize hiç ulaşmaz.'),
                ('Pro konfor ekler', 'Daha çok widget, beş vaktin hepsine hatırlatma, bütün geçmişin ve yakın plan tespih. Aylık, yıllık ya da bir kez ödersin.')]),
 }
 
 TEXT = {
     'privacy': {
         'en': ('Privacy policy', 'Amberlume collects no personal data. What the app keeps on your device and what Apple handles.', 'Last updated: 25 December 2026', f'''
-<p class="summary">Amberlume does not collect any personal data. There is no account, no advertising, no analytics and no tracking. What you do in the app stays on your device.</p>
+<p class="summary">Amberlume does not collect any personal data. There is no account, no advertising, no analytics and no tracking. Your app data stays on your device and, if enabled, in your own iCloud account. We never receive it.</p>
 <h2>What stays on your device</h2>
 <ul>
 <li>Your counts, history, streak and the dhikrs you add.</li>
 <li>Your city, prayer time settings and reminders.</li>
 <li>Your other choices in the app, and whether you have Pro.</li>
 </ul>
-<p>We do not receive any of this. Deleting the app also deletes it from that device. If you use iCloud or computer backups, Apple may include app data in your own backup.</p>
+<p>We do not receive any of this. Deleting the app also deletes it from that device. If you back up your whole device to iCloud or a computer, Apple may include app data in that backup.</p>
+<h2>iCloud backup</h2>
+<p>If iCloud is enabled on your iPhone, Amberlume automatically backs up your counts, history, the dhikrs you added, your reminders, the city you selected from the list and your settings to your own iCloud account. This lets you restore your data after reinstalling the app or switching phones. This backup does not sync between devices, and Pro information is not included. Apple stores the backup, and we cannot access or read it.</p>
+<p>Deleting the app does not delete the backup in iCloud. To delete the backup or turn off iCloud for Amberlume, open Settings on your iPhone, tap your name, and then tap iCloud.</p>
 <h2>Location</h2>
-<p>You can choose your city from a list, without sharing your location. If you tap “Use my location” instead, the app asks for permission and reads your location once. It rounds it to about one kilometer and keeps that on your device, because prayer times are calculated from it every day. It is never sent to us or anyone else.</p>
+<p>You can choose your city from a list, without sharing your location. If you tap “Use my location” instead, the app asks for permission and reads your location once. It rounds it to about one kilometer and keeps that on your device, because prayer times are calculated from it every day. It is never sent to us or anyone else, and it is not included in Amberlume’s iCloud backup.</p>
 <p>To replace the saved location, choose a city from the list. You can take the permission back in the Settings app of your device.</p>
 <h2>Reminders</h2>
 <p>If you turn on a reminder, the app asks for permission to send notifications. Your device schedules them itself. Nothing goes through a server.</p>
@@ -69,16 +72,19 @@ TEXT = {
 <p>Amberlume is made by Emre Baştaş, an independent developer in Türkiye, who is the data controller for the emails you send. You can ask to see, correct or delete them. Your rights under Article 11 of Türkiye’s data protection law (KVKK) are reserved, and you can also complain to the data protection authority in your country. Write to {MAIL}.</p>
 <p>If this policy changes, the new version and its date appear on this page.</p>'''),
         'tr': ('Gizlilik politikası', 'Amberlume kişisel veri toplamaz. Uygulama cihazında neleri saklar, Apple neleri yürütür.', 'Son güncelleme: 25 Aralık 2026', f'''
-<p class="summary">Amberlume hiçbir kişisel veri toplamaz. Hesap, reklam, analitik ve takip yok. Uygulamada yaptıkların cihazında kalır.</p>
+<p class="summary">Amberlume hiçbir kişisel veri toplamaz. Hesap, reklam, analitik ve takip yok. Uygulamadaki verilerin cihazında ve açıksa kendi iCloud hesabında kalır, bize ulaşmaz.</p>
 <h2>Cihazında kalanlar</h2>
 <ul>
 <li>Sayıların, geçmişin, kaç gündür aralıksız devam ettiğin ve eklediğin zikirler.</li>
 <li>Şehrin, namaz vakti ayarların ve hatırlatmaların.</li>
 <li>Uygulamadaki öbür seçimlerin ve Pro’nun açık olup olmadığı.</li>
 </ul>
-<p>Bunların hiçbiri bize ulaşmaz. Uygulamayı silersen o cihazdan da silinir. iCloud ya da bilgisayar yedeği kullanıyorsan Apple, uygulama verisini kendi yedeğine ekleyebilir.</p>
+<p>Bunların hiçbiri bize ulaşmaz. Uygulamayı silersen o cihazdan da silinir. Bütün cihazını iCloud’a ya da bilgisayara yedekliyorsan Apple, uygulama verisini o yedeğe de ekleyebilir.</p>
+<h2>iCloud yedeği</h2>
+<p>iPhone’unda iCloud açıksa Amberlume; sayılarını, geçmişini, eklediğin zikirleri, hatırlatmalarını, listeden seçtiğin şehri ve ayarlarını senin iCloud hesabına kendiliğinden yedekler. Böylece uygulamayı yeniden kurduğunda ya da telefon değiştirdiğinde verilerini geri yükleyebilirsin. Bu yedek telefonlar arasında eşitleme yapmaz, Pro bilgisi de yedeğe girmez. Yedeği Apple saklar, biz erişemeyiz ve okuyamayız.</p>
+<p>Uygulamayı silmek iCloud’daki yedeği silmez. iPhone’unda Ayarlar’ı açıp adına, ardından iCloud’a dokunarak yedeği silebilir ya da Amberlume için iCloud’u kapatabilirsin.</p>
 <h2>Konum</h2>
-<p>Konumunu paylaşmadan şehrini listeden seçebilirsin. Bunun yerine “Konumumu kullan”a dokunursan uygulama izin ister ve konumunu bir kez okur. Yaklaşık bir kilometreye yuvarlayıp cihazında saklar, çünkü vakitler her gün buna göre hesaplanır. Ne bize ne de başka birine gönderilir.</p>
+<p>Konumunu paylaşmadan şehrini listeden seçebilirsin. Bunun yerine “Konumumu kullan”a dokunursan uygulama izin ister ve konumunu bir kez okur. Yaklaşık bir kilometreye yuvarlayıp cihazında saklar, çünkü vakitler her gün buna göre hesaplanır. Ne bize ne de başka birine gönderilir, Amberlume’un iCloud yedeğine de girmez.</p>
 <p>Saklanan konumu değiştirmek için listeden bir şehir seç. İzni cihazının Ayarlar uygulamasından geri alabilirsin.</p>
 <h2>Hatırlatmalar</h2>
 <p>Bir hatırlatma açarsan uygulama bildirim izni ister. Bildirimi cihazın kendisi kurar, hiçbir şey sunucudan geçmez.</p>
@@ -144,8 +150,8 @@ TEXT = {
 <p>In your iPhone’s Settings app, tap Notifications, then Amberlume, and allow notifications. After that, open Amberlume once so it can schedule upcoming reminders.</p>
 <h2>Prayer times look wrong</h2>
 <p>On the prayer times page, check your city and the calculation method. Different methods can give different times.</p>
-<h2>I changed devices and my history is gone</h2>
-<p>Your history is kept only on your device. It moves with an iCloud or computer backup, but we have no copy to restore from.</p>'''),
+<h2>I switched phones, and my history is missing</h2>
+<p>Make sure you’re signed in to the same Apple Account on your new phone and that iCloud is turned on. Then open Settings in the app and tap “Restore from backup”. If you don’t see that option, no backup was found or iCloud can’t be reached right now. We don’t have a copy of your data.</p>'''),
         'tr': ('Destek', 'Amberlume için yardım: Pro’yu geri yükleme, iptal, hatırlatmalar ve iletişim.', '', f'''
 <p class="summary">{MAIL} adresine yaz. Cihazının modelini ve ne olduğunu anlat, varsa ekran görüntüsü ekle.</p>
 <h2>Pro aldım ama kilitli görünüyor</h2>
@@ -158,8 +164,8 @@ TEXT = {
 <p>iPhone’unun Ayarlar uygulamasında Bildirimler’e, sonra Amberlume seçeneğine dokun ve bildirimlere izin ver. Ardından uygulamayı bir kez aç, sıradaki hatırlatmaları kursun.</p>
 <h2>Namaz vakitleri yanlış görünüyor</h2>
 <p>Namaz vakitleri sayfasında şehrini ve hesaplama yöntemini kontrol et. Yöntemler farklı vakitler verebilir.</p>
-<h2>Cihaz değiştirdim, geçmişim gitti</h2>
-<p>Geçmişin yalnız cihazında durur. iCloud ya da bilgisayar yedeğiyle taşınır, ama bizde geri yükleyecek bir kopyası yoktur.</p>'''),
+<h2>Telefon değiştirdim, geçmişim gelmedi</h2>
+<p>Yeni telefonunda aynı Apple Hesabı’yla oturum açıldığını ve iCloud’un açık olduğunu kontrol et. Ardından uygulamada Ayarlar’ı açıp “Yedekten geri yükle”ye dokun. Bu seçeneği görmüyorsan yedek bulunamamıştır ya da iCloud’a şu an ulaşılamıyordur. Bizde verilerinin bir kopyası yoktur.</p>'''),
     },
 }
 
