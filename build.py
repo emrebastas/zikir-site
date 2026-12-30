@@ -40,7 +40,7 @@ HOME = {
 
 TEXT = {
     'privacy': {
-        'en': ('Privacy policy', 'Amberlume collects no personal data. What the app keeps on your device and what Apple handles.', 'Last updated: 25 December 2026', f'''
+        'en': ('Privacy policy', 'Amberlume collects no personal data. What the app keeps on your device and what Apple handles.', 'Last updated: 30 December 2026', f'''
 <p class="summary">Amberlume does not collect any personal data. There is no account, no advertising, no analytics and no tracking. Your app data stays on your device and, if enabled, in your own iCloud account. We never receive it.</p>
 <h2>What stays on your device</h2>
 <ul>
@@ -71,7 +71,7 @@ TEXT = {
 <h2>Contact and your rights</h2>
 <p>Amberlume is made by Emre Baştaş, an independent developer in Türkiye, who is the data controller for the emails you send. You can ask to see, correct or delete them. Your rights under Article 11 of Türkiye’s data protection law (KVKK) are reserved, and you can also complain to the data protection authority in your country. Write to {MAIL}.</p>
 <p>If this policy changes, the new version and its date appear on this page.</p>'''),
-        'tr': ('Gizlilik politikası', 'Amberlume kişisel veri toplamaz. Uygulama cihazında neleri saklar, Apple neleri yürütür.', 'Son güncelleme: 25 Aralık 2026', f'''
+        'tr': ('Gizlilik politikası', 'Amberlume kişisel veri toplamaz. Uygulama cihazında neleri saklar, Apple neleri yürütür.', 'Son güncelleme: 30 Aralık 2026', f'''
 <p class="summary">Amberlume hiçbir kişisel veri toplamaz. Hesap, reklam, analitik ve takip yok. Uygulamadaki verilerin cihazında ve açıksa kendi iCloud hesabında kalır, bize ulaşmaz.</p>
 <h2>Cihazında kalanlar</h2>
 <ul>
