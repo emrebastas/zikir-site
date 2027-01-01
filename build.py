@@ -108,7 +108,7 @@ def home(lang):
 <section class="hero"><div class="frame">
 <div class="words"><h1>{c['h1']}</h1><p class="lead">{c['lead']}</p>{store(c)}</div>
 <button class="rosary" type="button" aria-label="{c['label']}">
-<span class="ar" lang="ar" dir="rtl">سُبْحَانَ اللّٰهِ</span><canvas data-art="" width="356" height="372"></canvas><span class="count"><span class="n">21</span> / 33</span><span class="how">{c['tap']}</span></button>
+<span class="ar" lang="ar" dir="rtl">سُبْحَانَ اللّٰهِ</span><canvas data-art="" width="356" height="396"></canvas><span class="count"><span class="n">21</span> / 33</span><span class="how">{c['tap']}</span></button>
 <p class="said" role="status"></p>
 </div></section>
 {''.join(stop(lang, i, k) for i, k in enumerate(STOPS))}<section id="free"><div class="frame">

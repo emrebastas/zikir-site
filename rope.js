@@ -26,19 +26,18 @@
   function route(r) {
     const p = [], go = (x, y) => p.push({ x, y }), W = main.clientWidth, slim = narrow.matches, rail = 27;
     const down = (x, t, b, sway) => { for (let y = t; y <= b; y += 30) go(x + sway * Math.sin((y - t) / (slim ? 88 : 150)), y); };
-    const words = (el) => { const w = box(el); down(rail, w.t - 62, w.b + 62, 2.5); };
-    if (slim) words(document.querySelector('.hero .words'));
+    const words = (el, lead = 62) => { const w = box(el); if (!p.length) { go(-r * 3, w.t - 150); go(rail - 4, w.t - 96); } down(rail, w.t - lead, w.b + 62, 2.5); }; // it comes in from the edge of the page
     for (const stop of document.querySelectorAll('.stop')) {
       const f = box(stop.querySelector('.phone')), s = slim || stop.dataset.side === 'end' ? 1 : -1;
       if (slim) words(stop.querySelector('.words'));
       // An oval around the phone, set towards the outer side: the string dips behind the corners and bows out beside it.
       const room = (s > 0 ? W - f.r : f.l) - 2 * r - 6, bow = Math.max(r * 0.35, Math.min(room, f.w * 0.3)), x0 = f.cx + s * f.w * 0.16, rx = f.w * 0.34 + bow, ry = f.h / 2 + r * 2.5;
-      if (!p.length) go(f.cx - s * f.w * 0.62, f.t - r * 3.1);
-      for (let a = -90; a <= 90; a += 6) go(x0 + s * rx * Math.cos(a * Math.PI / 180), f.cy + ry * Math.sin(a * Math.PI / 180));
+      if (!p.length) go(f.cx, f.t + f.h * 0.16); // on a wide page it comes out from behind the first phone
+      for (let a = p.length === 1 ? -42 : -90; a <= 90; a += 6) go(x0 + s * rx * Math.cos(a * Math.PI / 180), f.cy + ry * Math.sin(a * Math.PI / 180));
     }
     const end = box(document.querySelector('.hang')), last = end.b - tailScale(r) * 0.7 - 36;
-    if (slim) { words(document.querySelector('#free .frame')); down(end.cx, end.t + (last - end.t) * 0.66, last, 0); }
-    else { const g = box(document.querySelector('.plans')); down(g.cx, g.t + r * 3, last, Math.min(12, r * 0.4)); }
+    if (slim) { words(document.querySelector('#free .frame'), -40); down(end.cx, end.t + (last - end.t) * 0.66, last, 0); }
+    else { const g = box(document.querySelector('.plans')); down(g.cx, g.t - r * 2.2, last, Math.min(12, r * 0.4)); }
     go(end.cx, last);
     return p;
   }
@@ -55,7 +54,8 @@
       need -= Math.hypot(b.x - a.x, b.y - a.y);
     }
     q.push(points.at(-1));
-    q.forEach((v) => { v.x = Math.min(Math.max(v.x, edge), W - edge); });
+    const inside = Math.max(0, q.findIndex((v) => v.x >= edge)); // the way in may start outside
+    q.forEach((v, i) => { if (i >= inside) v.x = Math.min(Math.max(v.x, edge), W - edge); });
     const n = Math.round(soft / STEP);
     for (let pass = 0; pass < 3; pass++) {
       const sx = [0], sy = [0];
@@ -73,9 +73,11 @@
     return { x: q[lo].x + (q[hi].x - q[lo].x) * k, y: q[lo].y + (q[hi].y - q[lo].y) * k, turn: Math.atan2(b.y - a.y, b.x - a.x) };
   };
 
-  let path = [], gap = 0, slide = 0;
+  // The first bead is where the string comes into view and stays there; the next few slide a little more each.
+  const spot = (n, p) => from + gap * n + slide * p * Math.min(1, n / 8);
+  let path = [], from = 0, gap = 0, slide = 0;
   function put(b, n) {
-    const q = on(path, gap * n + slide * b.p), t = ((Math.round(q.turn / (Math.PI / TURNS)) % TURNS) + TURNS) % TURNS;
+    const q = on(path, spot(n, b.p)), t = ((Math.round(q.turn / (Math.PI / TURNS)) % TURNS) + TURNS) % TURNS;
     b.el.style.transform = `translate3d(${(q.x - b.r).toFixed(1)}px,${(q.y - b.r).toFixed(1)}px,0)`;
     if (t !== b.turn) { b.turn = t; b.el.firstChild.style.backgroundPositionX = `${t / (TURNS - 1) * 100}%`; }
   }
@@ -84,21 +86,23 @@
     const slim = narrow.matches;
     let r = slim ? 16 : 28;
     for (let i = 0; i < 3; i++) { // the size follows from the spacing, and the route from the size
-      path = curve(route(r), r + 4, slim ? 36 : 62);
+      path = curve(route(r), r + 4, slim ? 44 : 62);
       r = slim ? 16 : Math.min(32, Math.max(20, 0.3 * path.at(-1).s / COUNT));
     }
-    path = curve(route(r), r + 4, slim ? 36 : 62);
-    const all = path.at(-1).s;
+    path = curve(route(r), r + 4, slim ? 44 : 62);
+    const phone = box(document.querySelector('.phone'));
+    from = path.find((v) => (slim ? v.x >= r + 4 : v.x > phone.r - r || v.y < phone.t - r)).s;
+    const all = path.at(-1).s - from;
     slide = Math.min(r * 1.5, (all / COUNT - 2 * r) * 0.7); gap = (all - slide) / (COUNT - 1);
-    const d = path.map((v, i) => `${i ? 'L' : 'M'}${v.x.toFixed(1)} ${v.y.toFixed(1)}`).join(''), w = Math.max(2, r * 0.15);
+    const k = tailScale(r), e = path.at(-1);
+    const d = [...path, { x: e.x, y: e.y + 0.045 * k }].map((v, i) => `${i ? 'L' : 'M'}${v.x.toFixed(1)} ${v.y.toFixed(1)}`).join(''), w = Math.max(2, r * 0.15);
     rope.querySelector('svg')?.remove();
     rope.insertAdjacentHTML('afterbegin', `<svg width="100%" height="100%"><path d="${d}" stroke="#5f3a17" stroke-width="${w + 1}"/><path d="${d}" stroke="#c08a4a" stroke-width="${w}"/><path d="${d}" stroke="#dcae70" stroke-width="${w * 0.4}" stroke-dasharray="${w * 1.1} ${w * 0.7}" opacity=".8"/></svg>`);
     beads.forEach((b, n) => {
-      b.r = r; b.at = [on(path, gap * n), on(path, gap * n + slide)];
+      b.r = r; b.at = [on(path, spot(n, 0)), on(path, spot(n, 1))];
       b.el.style.width = b.el.style.height = `${2 * r}px`;
       put(b, n);
     });
-    const k = tailScale(r), e = path.at(-1);
     tail.style.cssText = `width:${0.26 * k}px;height:${0.69 * k}px;left:${e.x - 0.13 * k}px;top:${e.y + 0.035 * k}px`;
     light();
   }
@@ -139,7 +143,10 @@
       await Promise.all([skin, end].map((src) => { const i = new Image(); i.src = src; return i.decode(); }));
       if (asked !== name) return; // another one was picked meanwhile
       await window.ring?.setStone(name);
-    } catch { // could not be loaded: keep the beads and the choice as they were
+      if (asked !== name) return;
+    } catch {
+      if (asked !== name) return;
+      // could not be loaded: keep the beads and the choice as they were
       document.querySelector(`input[name="stone"][value="${stone}"]`).checked = true; asked = stone;
       return;
     }

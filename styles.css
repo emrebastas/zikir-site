@@ -52,25 +52,25 @@ a:hover { color: var(--amber); }
 .words, .phone, .rosary, #free .frame { position: relative; z-index: 2; }
 
 /* With sky.js the colors above are drawn behind everything, alive; the sections turn clear. */
+.sky[hidden] { display: none; }
 .sky { position: fixed; inset: 0; height: 100lvh; z-index: 0; pointer-events: none; }
 .sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .living .site-header, .living main, .living .site-footer { position: relative; z-index: 1; }
 .living .home main > section, .living .home #closing, .living .home .site-footer { background: none; }
 
-.hero .frame { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; padding-block: 24px 64px; }
+.hero .frame { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; min-height: min(calc(100svh - 72px), 860px); padding-block: 24px 56px; }
 .hero h1 { font-size: clamp(38px, 5.3vw, 68px); line-height: 1.05; }
 .keep { display: inline-block; }
 .nb { white-space: nowrap; }
 .hero .lead { margin-top: 22px; max-width: 30em; color: var(--soft); font-size: 20px; line-height: 1.55; }
 .store { margin-top: 32px; }
 .store > * { display: inline-flex; align-items: center; min-height: 56px; padding-inline: 30px; border-radius: 99px; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
-.store > * { color: #fff3df; background: linear-gradient(rgba(255, 192, 103, 0.34), rgba(214, 122, 24, 0.42)); box-shadow: inset 0 0 0 1px rgba(255, 205, 130, 0.5), inset 0 1px 0 rgba(255, 240, 210, 0.35), 0 14px 40px rgba(226, 130, 30, 0.28); }
-.store a { color: #2b1405; background: linear-gradient(#ffd08a, #f0a040); }
+.store > * { color: #2b1405; background: linear-gradient(#ffd08a, #ee9c3b); box-shadow: inset 0 1px 0 rgba(255, 246, 226, 0.75), 0 14px 38px rgba(226, 130, 30, 0.3); }
 .store a:hover { color: #2b1405; background: linear-gradient(#ffdba3, #f5ad52); }
 .rosary { display: flex; flex-direction: column; align-items: center; width: min(100%, 440px); margin-inline: auto; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 .rosary:focus-visible { border-radius: 32px; }
 .rosary .ar { font: 400 54px/1.5 Amiri, serif; }
-.rosary canvas { width: 100%; height: auto; aspect-ratio: 356 / 372; margin-block: -6px -14px; }
+.rosary canvas { width: 100%; height: auto; aspect-ratio: 356 / 396; margin-block: -22px -8px; }
 .rosary .count { color: rgba(251, 246, 234, 0.62); font-size: 24px; font-variant-numeric: tabular-nums; }
 .rosary .n { color: var(--ink); font-size: 50px; line-height: 1.1; font-weight: 500; letter-spacing: 0.02em; }
 .rosary .how { margin-top: 4px; color: var(--soft); font-size: 15px; }
@@ -158,18 +158,18 @@ a:hover { color: var(--amber); }
 @media (max-width: 800px) {
   .site-header .frame { padding-inline: 16px; }
   .langs a { min-width: 40px; }
-  .hero .frame { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 14px 24px; }
+  .hero .frame { grid-template-columns: minmax(0, 1fr); gap: 36px; min-height: 0; padding-block: 14px 24px; }
   .rosary { order: -1; width: min(78vw, 330px); }
   .rosary .ar { font-size: 42px; }
   .rosary .n { font-size: 42px; }
-  .hero .words, .stop .words, #free .frame { padding-inline-start: 58px; }
-  .hero .words, .stop .words { margin-inline-start: calc(-1 * var(--gutter)); }
+  .stop .words, #free .frame { padding-inline-start: 58px; }
+  .stop .words { margin-inline-start: calc(-1 * var(--gutter)); }
   .hero h1 { font-size: clamp(36px, 10.4vw, 46px); }
   .hero .lead { margin-top: 16px; font-size: 18px; }
   .store { margin-top: 24px; }
   .stop h2 { font-size: 32px; }
   .stop .frame { grid-template-columns: minmax(0, 1fr); gap: 168px; padding-block: 92px 92px; }
-  #close-up .frame { padding-top: 104px; }
+  #close-up .frame { padding-top: 190px; }
   .stop[data-side="start"] .phone { order: 0; }
   .phone { width: min(60vw, 280px); }
   .pick fieldset { grid-template-columns: repeat(3, 1fr); gap: 20px 8px; }

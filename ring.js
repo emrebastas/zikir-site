@@ -4,7 +4,7 @@
   const button = document.querySelector('.rosary'), canvas = button.querySelector('canvas'), ctx = canvas.getContext('2d');
   const number = button.querySelector('.n'), said = document.querySelector('.said');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const BEADS = 33, STEP = 2 * Math.PI / 34, RX = 106, RY = 128, WIDE = 356, TALL = 372;
+  const BEADS = 33, STEP = 2 * Math.PI / 34, RX = 106, RY = 128, WIDE = 356, TALL = 396;
   const THREADS = { honey: ['214,160,90', '150,90,40', '#d9a25a', '190,140,80'], black: ['76,81,91', '29,31,37', '#666c77', '76,81,91'], midnight: ['122,155,224', '52,80,154', '#8dacec', '122,155,224'],
     ivory: ['242,230,204', '168,151,122', '#f6ecd6', '242,230,204'], claret: ['192,72,90', '110,28,46', '#cc5566', '192,72,90'], silver: ['211,217,224', '124,134,148', '#e4e9ee', '211,217,224'] };
   const LOOKS = { // imame from top to bottom, the mark and the glow, the tassel that goes with the bead
@@ -32,18 +32,20 @@
 
   // It opens part of the way round, as in the App Store picture, and turns into place once.
   let count = 21, angle = (steps(count) - (still.matches ? 0 : 3)) * STEP, speed = 0, push = 0, swing = 0, swingSpeed = 0, pulse = 0, done = 0, clock = 0, last = 0, seen = true;
-  let look = LOOKS.kehribar, art = null;
+  const RIM = { oltu: '176,198,224', zumrut: '140,245,203', ametist: '205,176,247' }; // keeps a dark imame apart from the sky
+  let look = LOOKS.kehribar, rim = '', art = null, turn = 0;
 
   const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   async function setStone(name) {
-    const d = button.dataset, files = await Promise.all(['', '-on', '-off'].map((k) => load(d.art.replace('{}', name + k))));
-    look = LOOKS[name]; art = files; paint();
+    const mine = ++turn, d = button.dataset, files = await Promise.all(['', '-on', '-off'].map((k) => load(d.art.replace('{}', name + k))));
+    if (mine !== turn) return; // another bead was picked while this one was loading
+    look = LOOKS[name]; rim = RIM[name]; art = files; paint();
   }
 
   function size() {
     const r = Math.min(devicePixelRatio || 1, 2.5), w = canvas.clientWidth;
     canvas.width = Math.round(w * r); canvas.height = Math.round(w * TALL / WIDE * r);
-    ctx.setTransform(canvas.width / WIDE, 0, 0, canvas.width / WIDE, canvas.width / 2, canvas.height * 0.515);
+    ctx.setTransform(canvas.width / WIDE, 0, 0, canvas.width / WIDE, canvas.width / 2, canvas.height / 2);
     paint();
   }
 
@@ -102,26 +104,32 @@
     ctx.save(); ctx.translate(q.x + 14 * cx, q.y + 14 * sy); ctx.rotate(q.n);
     const body = new Path2D('M-13 -3.5Q-13 -5.5 -10 -5.5L8 -4Q13 0 8 4L-10 5.5Q-13 5.5 -13 3.5Z'), g = ctx.createLinearGradient(0, -5.5, 0, 5.5);
     g.addColorStop(0, metal[0]); g.addColorStop(0.45, metal[1]); g.addColorStop(1, metal[2]);
-    ctx.fillStyle = g; ctx.fill(body); ctx.fillStyle = 'rgba(255,245,220,.55)'; ctx.fillRect(-9, -3.5, 14, 1.6); ctx.restore();
+    ctx.fillStyle = g; ctx.fill(body); if (rim) { ctx.strokeStyle = `rgba(${rim},.35)`; ctx.lineWidth = 0.7; ctx.stroke(body); } ctx.fillStyle = 'rgba(255,245,220,.55)'; ctx.fillRect(-9, -3.5, 14, 1.6); ctx.restore();
 
     ctx.save(); ctx.shadowColor = mark; ctx.shadowBlur = 10; ctx.fillStyle = mark; ctx.beginPath(); ctx.roundRect(-1, -RY - 24.5, 2, 12, 1); ctx.fill(); ctx.restore();
   }
 
+  let running = false;
+  const start = () => { if (!running && seen && !still.matches) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
   function frame(now) {
+    running = seen && !still.matches;
+    if (!running) return;
     requestAnimationFrame(frame);
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (!seen || still.matches) return;
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
     clock += dt; physics(dt); paint();
   }
 
   button.addEventListener('click', () => {
     count += 1; pulse = 1;
     if (count % BEADS === 0) done = 1;
-    number.textContent = litOf(count); said.textContent = count;
-    if (still.matches) { angle = steps(count) * STEP; pulse = 0; done = 0; paint(); }
+    number.textContent = litOf(count); said.textContent = `${litOf(count)} / ${BEADS}`;
+    if (still.matches) settle();
   });
+  function settle() { angle = steps(count) * STEP; speed = swing = swingSpeed = pulse = done = 0; paint(); }
+  still.addEventListener('change', () => { if (still.matches) settle(); start(); });
   new ResizeObserver(size).observe(canvas);
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(canvas);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; start(); }).observe(canvas);
   window.ring = { setStone, get state() { return { count, angle, target: steps(count) * STEP, swing }; } };
-  setStone('kehribar').then(() => requestAnimationFrame(frame));
+  setStone('kehribar').catch(() => {});
+  start();
 })();
