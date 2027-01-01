@@ -139,7 +139,8 @@ def home(lang):
 
 
 def write(path, text):
-    text = re.sub(r'(?<=[ >(])(\d+) (?=\w)', '\\1\u00a0', text) if path.endswith('index.html') else text  # a number stays with its word
+    # A number stays with its word. Only visible text: markup uses spaces between numbers too.
+    text = re.sub(r'>[^<]+', lambda m: re.sub(r'(?<![\w.])(\d+) (?=\w)', '\\1\u00a0', m[0]), text)
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w', encoding='utf-8').write(text)

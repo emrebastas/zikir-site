@@ -11,7 +11,7 @@ window.checkRope = async (langs = ['', 'tr/', 'fr/', 'id/'], sizes = [[320, 640]
     const win = f.contentWindow, d = f.contentDocument;
     await d.fonts.ready;
     if (zoom !== 1) for (const el of d.querySelectorAll('h1,h2,h3,p,li,label span')) el.style.fontSize = `${parseFloat(win.getComputedStyle(el).fontSize) * zoom}px`;
-    await wait(300);
+    await wait(zoom === 1 ? 300 : 1500); // a background tab resizes late
     const top = d.querySelector('main').getBoundingClientRect(), beads = win.rope.beads, text = [], screens = [];
     const walk = d.createTreeWalker(d.querySelector('main'), NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
