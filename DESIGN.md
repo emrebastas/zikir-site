@@ -1,12 +1,18 @@
 # Amberlume sitesi: tasarım kararları
 
-Kaynak uygulamanın kendisi: gece zümrüdü zemin, kehribar taneler, imame ve püskül. Başka sitelerle karşılaştırma yapılmadı.
+Kaynak uygulamanın kendisi ve mağaza görselleri: tek bir tespih, akşamdan gün doğumuna. Başka sitelerle karşılaştırma yapılmadı.
 
-- **Renk:** zemin `--ground #06201a`, derin zemin `--deep #04130f`, yazı `--ink #fbf6ea`, ikincil yazı `--muted #a9bdb3`, kehribar `--amber #ffc067` (bağlantı altı, odak, sayılan tane), sayılmamış tane `--bead #5b3a22`, çizgi `--line`.
-- **Yazı:** Manrope (bütün Latin metin), Amiri (yalnız Arapça). Gövde 17 px / 1.6, satır en çok 68 karakter. Başlıklar 600 kalınlıkta.
-- **Boşluk:** 8'in katları; kenar `--gutter`.
-- **Şekil:** kart, gölge ve kutu yok. Tek süs tespih halkası, tek etkileşim ona dokunup saymak.
-- **Hareket:** yalnız dokununca. Hareketi azalt açıksa geçiş yok.
-- **Metin:** uzun tire yok, büyük harfli etiket yok, uygulamada olmayan özellik yazılmaz.
+- **Zemin:** her bölüm bir üsttekinin bittiği renkte başlar: `#04130f`, `#0b4334`, `#0c3350`, `#0d2354`, `#23285f`, `#30295f`, `#3c2c62`, `#5c3a68`, kapanışta `#8e5262`, `#d98d5d`, `#e59a5c`. Metin sayfalarında `--deep` ile `--ground`.
+- **Yazı rengi:** `--ink #fbf6ea`, ikincil yazı onun %80'i, kehribar `--amber #ffc067` (odak, seçili taş, "yakında"). Gün doğumunda koyu mor `#24102c`. En düşük kontrast 5,2:1.
+- **Yazı:** Manrope (bütün Latin metin), Amiri (yalnız Arapça). Başlıklar 600 kalınlıkta. Sayı, ardından gelen sözcükten ayrılmaz (`build.py` yapar).
+- **İp (`rope.js`):** 99 tane, sayfanın boyu ne olursa olsun. Taneler mağaza görsellerinin motoruyla çizildi (`img/beads`). Hiçbir tane yazıya ya da ekrandaki içeriğe değmez; yalnız yakın plan ve namaz telefonunun alt kenarının önünden geçer. Ayetin önüne hiçbir şey gelmez. Yerleşim değişince `check-rope.js` ile ölçülür.
+- **Hareket:** kaydırdıkça taneler yanar, dokununca halka sayar. Başka hareket yok. "Hareketi Azalt" açıksa ipin hepsi yanıktır.
+- **Telefonlar:** uygulamanın gerçek ekranları, dik, tam karşıdan, her dilde kendi ekranı. Pro olan özelliğin altında bunu söyleyen satır durur.
+- **Şekil:** kart, süs ve büyük harfli etiket yok.
+- **Metin:** uzun tire yok, uygulamada olmayan özellik yazılmaz, fiyat yazılmaz. Başlık, alt satır ve Pro satırları mağaza görselleriyle aynıdır.
 
-Metinler `build.py` içindedir. Değiştirince `python3 build.py` çalıştır. Adres değişirse yalnız `SITE` ve `BASE` değişir.
+## Çalıştırmak
+- Metinler `content/` içindedir. Değiştirince `python3 build.py`, sonra `python3 check.py`.
+- Yerelde bakmak: `python3 -m http.server 4173 --bind 127.0.0.1`, ardından `http://localhost:4173`.
+- Uygulama yayına çıkınca `build.py` içindeki `STORE_URL` doldurulur: "Yakında" yazıları indirme düğmesine döner.
+- Deponun adı değiştirilmez: uygulamanın içindeki eski gizlilik bağlantısı ona bağlıdır.

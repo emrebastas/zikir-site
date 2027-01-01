@@ -25,6 +25,7 @@ for page in pages:
         if not re.match(r'/|#|https://|mailto:', url): bad(f'odd link {url}')
     for url in re.findall(r'<link rel="(?:canonical|alternate)"[^>]*href="([^"]*)"', text):
         if not url.startswith(f'https://{HOST}/'): bad(f'wrong address {url}')
+    if not re.search(rf'og:image" content="https://{HOST}/img/og.jpg', text) or not exists('/img/og.jpg'): bad('og:image')
     if any('\u00a0' in tag for tag in re.findall(r'<(?!meta|title|img|button)[^>]+>', text)): bad('no-break space inside markup')
     for word in ('/zikir-site', 'github.io', '—', '–'):
         if word in text: bad(f'contains {word}')

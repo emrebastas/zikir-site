@@ -47,6 +47,9 @@ def shell(lang, path, title, desc, main, script='', lost=False, kind='text'):
 <link rel="stylesheet" href="{asset('styles.css')}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:image" content="{SITE}/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="{asset('img/icon-180.png')}">
 <meta name="theme-color" content="#04130f">
 </head>
 <body class="{kind}">
