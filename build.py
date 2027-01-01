@@ -40,7 +40,7 @@ HOME = {
 
 TEXT = {
     'privacy': {
-        'en': ('Privacy policy', 'Amberlume collects no personal data. What the app keeps on your device and what Apple handles.', 'Last updated: 30 December 2026', f'''
+        'en': ('Privacy policy', 'Amberlume collects no personal data. What the app keeps on your device and what Apple handles.', 'Last updated: 1 January 2027', f'''
 <p class="summary">Amberlume does not collect any personal data. There is no account, no advertising, no analytics and no tracking. Your app data stays on your device and, if enabled, in your own iCloud account. We never receive it.</p>
 <h2>What stays on your device</h2>
 <ul>
@@ -50,7 +50,7 @@ TEXT = {
 </ul>
 <p>We do not receive any of this. Deleting the app also deletes it from that device. If you back up your whole device to iCloud or a computer, Apple may include app data in that backup.</p>
 <h2>iCloud backup</h2>
-<p>If iCloud is enabled on your iPhone, Amberlume automatically backs up your counts, history, the dhikrs you added, your reminders, the city you selected from the list and your settings to your own iCloud account. This lets you restore your data after reinstalling the app or switching phones. This backup does not sync between devices, and Pro information is not included. Apple stores the backup, and we cannot access or read it.</p>
+<p>If iCloud is enabled on your iPhone, Amberlume automatically backs up your counts, history, the dhikrs you added, your reminders, the city you selected from the list and your settings to your own iCloud account. This lets you restore your data after reinstalling the app or switching phones. The backup also saves your device model so you know which backup to restore. This backup does not sync between devices, and Pro information is not included. Apple stores the backup, and we cannot access or read it.</p>
 <p>Deleting the app does not delete the backup in iCloud. To delete the backup or turn off iCloud for Amberlume, open Settings on your iPhone, tap your name, and then tap iCloud.</p>
 <h2>Location</h2>
 <p>You can choose your city from a list, without sharing your location. If you tap “Use my location” instead, the app asks for permission and reads your location once. It rounds it to about one kilometer and keeps that on your device, because prayer times are calculated from it every day. It is never sent to us or anyone else, and it is not included in Amberlume’s iCloud backup.</p>
@@ -71,7 +71,7 @@ TEXT = {
 <h2>Contact and your rights</h2>
 <p>Amberlume is made by Emre Baştaş, an independent developer in Türkiye, who is the data controller for the emails you send. You can ask to see, correct or delete them. Your rights under Article 11 of Türkiye’s data protection law (KVKK) are reserved, and you can also complain to the data protection authority in your country. Write to {MAIL}.</p>
 <p>If this policy changes, the new version and its date appear on this page.</p>'''),
-        'tr': ('Gizlilik politikası', 'Amberlume kişisel veri toplamaz. Uygulama cihazında neleri saklar, Apple neleri yürütür.', 'Son güncelleme: 30 Aralık 2026', f'''
+        'tr': ('Gizlilik politikası', 'Amberlume kişisel veri toplamaz. Uygulama cihazında neleri saklar, Apple neleri yürütür.', 'Son güncelleme: 1 Ocak 2027', f'''
 <p class="summary">Amberlume hiçbir kişisel veri toplamaz. Hesap, reklam, analitik ve takip yok. Uygulamadaki verilerin cihazında ve açıksa kendi iCloud hesabında kalır, bize ulaşmaz.</p>
 <h2>Cihazında kalanlar</h2>
 <ul>
@@ -81,7 +81,7 @@ TEXT = {
 </ul>
 <p>Bunların hiçbiri bize ulaşmaz. Uygulamayı silersen o cihazdan da silinir. Bütün cihazını iCloud’a ya da bilgisayara yedekliyorsan Apple, uygulama verisini o yedeğe de ekleyebilir.</p>
 <h2>iCloud yedeği</h2>
-<p>iPhone’unda iCloud açıksa Amberlume; sayılarını, geçmişini, eklediğin zikirleri, hatırlatmalarını, listeden seçtiğin şehri ve ayarlarını senin iCloud hesabına kendiliğinden yedekler. Böylece uygulamayı yeniden kurduğunda ya da telefon değiştirdiğinde verilerini geri yükleyebilirsin. Bu yedek telefonlar arasında eşitleme yapmaz, Pro bilgisi de yedeğe girmez. Yedeği Apple saklar, biz erişemeyiz ve okuyamayız.</p>
+<p>iPhone’unda iCloud açıksa Amberlume; sayılarını, geçmişini, eklediğin zikirleri, hatırlatmalarını, listeden seçtiğin şehri ve ayarlarını senin iCloud hesabına kendiliğinden yedekler. Böylece uygulamayı yeniden kurduğunda ya da telefon değiştirdiğinde verilerini geri yükleyebilirsin. Hangi yedeği geri yüklediğini görebilmen için cihazının modeli de yedeğe eklenir. Bu yedek telefonlar arasında eşitleme yapmaz, Pro bilgisi de yedeğe girmez. Yedeği Apple saklar, biz erişemeyiz ve okuyamayız.</p>
 <p>Uygulamayı silmek iCloud’daki yedeği silmez. iPhone’unda Ayarlar’ı açıp adına, ardından iCloud’a dokunarak yedeği silebilir ya da Amberlume için iCloud’u kapatabilirsin.</p>
 <h2>Konum</h2>
 <p>Konumunu paylaşmadan şehrini listeden seçebilirsin. Bunun yerine “Konumumu kullan”a dokunursan uygulama izin ister ve konumunu bir kez okur. Yaklaşık bir kilometreye yuvarlayıp cihazında saklar, çünkü vakitler her gün buna göre hesaplanır. Ne bize ne de başka birine gönderilir, Amberlume’un iCloud yedeğine de girmez.</p>
