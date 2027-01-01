@@ -28,6 +28,47 @@ for page in pages:
     for word in ('/zikir-site', 'github.io', '—', '–'):
         if word in text: bad(f'contains {word}')
 
+sys.path.insert(0, ROOT)
+from content.home import HOME, LANGS, STOPS
+from content.legal import TEXT, UI
+
+
+def shape(v):
+    if isinstance(v, dict): return {k: shape(x) for k, x in v.items() if k != 'pro'}
+    return len(v) if isinstance(v, list) else type(v).__name__
+
+
+for lang in LANGS:
+    if shape(HOME[lang]) != shape(HOME['en']): errors.append(f'{lang}: home copy has a different shape')
+    if UI[lang].keys() != UI['en'].keys(): errors.append(f'{lang}: labels differ')
+    for page in TEXT:
+        tags = [re.findall(r'<(?:h2|p|li|a)\b', TEXT[page][l][3]) for l in (lang, 'en')]
+        if tags[0] != tags[1]: errors.append(f'{lang} {page}: structure differs from English')
+    pre = UI[lang]['base'].lstrip('/')
+    for page in ('', 'privacy/', 'terms/', 'support/'):
+        path = pre + page + 'index.html'
+        if path not in pages: errors.append(f'{path}: missing'); continue
+        if len(re.findall(r'<link rel="alternate" hreflang=', read(path))) != len(LANGS) + 1: errors.append(f'{path}: hreflang')
+    text = read(pre + 'index.html')
+    if lang == 'tr' and re.search(r'tesbih(?!at)', text, re.I): errors.append('tr: "tesbih"')
+    if lang == 'tr' and re.search(r'\bvird|evrat(?!-\d)', text, re.I): errors.append('tr: "vird" or "evrat"')
+    if lang == 'en' and 'tesbihat' in text.lower(): errors.append('en: "tesbihat"')
+    if lang == 'id' and 'siri' in text.lower(): errors.append('id: Siri is not offered in Indonesian')
+    stops = re.findall(r'<section class="stop" id="([^"]+)" data-side="[^"]+" data-pass="([^"]+)">(.*?)</section>', text, re.S)
+    if [s[0] for s in stops] != [k.replace('_', '-') for k in STOPS]: errors.append(f'{lang}: sections {[s[0] for s in stops]}')
+    if [s[0] for s in stops if s[1] == 'front'] != ['close-up', 'prayer']: errors.append(f'{lang}: front passes')
+    if [s[0] for s in stops if 'class="pro"' not in s[2]] != ['adhkar']: errors.append(f'{lang}: Pro lines')
+    lazy = re.findall(r'<img [^>]*>', text)
+    for img in lazy:
+        if not all(a in img for a in (' alt="', ' width="', ' height="', 'loading="lazy"')): errors.append(f'{lang}: {img[:80]}')
+    files = {u.split('?')[0].lstrip('/') for u in re.findall(r'/(?:img|fonts)/[^"\s]+|/[\w.]+\.(?:css|js)\?[^"]+', text)} | {'fonts/manrope.woff2', 'fonts/amiri.woff2'}
+    later = {u.split('?')[0].lstrip('/') for img in lazy for u in re.findall(r'/img/[^"\s]+', img)}
+    size = lambda names: sum(os.path.getsize(os.path.join(ROOT, n)) for n in names)
+    first, total = size(files - later), size(n for n in files if not n.endswith('-440.webp') and 'og.jpg' not in n)
+    if first > 450_000: errors.append(f'{lang}: first screen {first} bytes')
+    if total > 1_800_000: errors.append(f'{lang}: whole page {total} bytes')
+    print(f'{lang}: first screen {first // 1000} KB, whole page {total // 1000} KB')
+
 if not os.path.isfile(ROOT + '/CNAME') or read('CNAME').strip() != HOST: errors.append('CNAME: missing or wrong')
 
 print('\n'.join(errors) or f'ok: {len(pages)} pages')
