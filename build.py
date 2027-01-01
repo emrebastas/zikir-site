@@ -1,5 +1,5 @@
 """Run: python3 build.py   Writes every page of the site from content/ (EN at /, the others at /tr/, /fr/, /id/)."""
-import hashlib, html, math, os, re
+import hashlib, html, os, re
 
 from content.home import HOME, LANGS, STONES, STOPS
 from content.legal import TEXT, UI
@@ -9,7 +9,6 @@ SITE = 'https://amberlume.emrebastas.com'
 STORE_URL = None  # the App Store page; until it is set, the page says "coming soon"
 NAMES = {'en': 'English', 'tr': 'Türkçe', 'fr': 'Français', 'id': 'Bahasa Indonesia'}
 SCREENS = {'close_up': 'yakin', 'home_screen': 'ana-ekran', 'prayer': 'namaz', 'adhkar': 'evrat', 'stones': 'gorunum'}
-FRONT = ('close_up', 'prayer')  # the string passes in front of the lower edge of these phones, behind the others
 
 
 def ver(name):
@@ -22,6 +21,13 @@ def asset(name):
 
 def bead(stone):
     return asset(f'img/beads/{stone}.webp')
+
+
+def art(pattern):
+    """An address with {} for the stone's name; the version covers the whole folder."""
+    folder = os.path.dirname(pattern)
+    both = ''.join(ver(f'{folder}/{n}') for n in sorted(os.listdir(os.path.join(ROOT, folder))) if n.endswith('.webp'))
+    return f'/{pattern}?v={hashlib.md5(both.encode()).hexdigest()[:8]}'
 
 
 def shell(lang, path, title, desc, main, script='', lost=False, kind='text'):
@@ -55,7 +61,7 @@ def shell(lang, path, title, desc, main, script='', lost=False, kind='text'):
 <body class="{kind}">
 <a class="skip" href="#main">{u['skip']}</a>
 <header class="site-header"><div class="frame">
-<a class="brand" href="{u['base']}">Amberlume</a>
+<a class="brand" href="{u['base']}"><img src="{asset('img/icon-180.png')}" alt="" width="40" height="40">Amberlume</a>
 <nav class="langs" aria-label="{u['lang']}">{langs}</nav>
 </div></header>
 <main id="main">
@@ -70,34 +76,9 @@ def shell(lang, path, title, desc, main, script='', lost=False, kind='text'):
 '''
 
 
-def rosary():
-    """33 beads on a ring that opens at the bottom, where the imame and the tassel hang."""
-    cx, cy, r, gap = 250, 250, 212, 0.17
-    span = 2 * math.pi - 2 * gap
-    beads = ''
-    for i in range(33):
-        a = math.pi / 2 - gap - 0.02 - (span - 0.04) * i / 32  # from the right of the imame, upwards
-        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
-        at = f'x="{x - 16:.1f}" y="{y - 16:.1f}" width="32" height="32"'
-        beads += f'<g class="b"><image {at} href="{bead("sonuk")}"/><image class="lit" {at} href="{bead("kehribar")}"/></g>'
-    threads = ''
-    for i in range(15):
-        f = i / 14 - 0.5
-        n = 72 * (0.88 + 0.12 * math.cos(i * 1.7))
-        threads += f'<path d="M250 520Q{250 + math.sin(f * .15) * 36:.1f} 556 {250 + math.sin(f * .42) * n:.1f} {520 + math.cos(f * .42) * n:.1f}"/>'
-    return f'''<svg viewBox="0 0 500 600" aria-hidden="true"><defs>
-<linearGradient id="imame"><stop offset="0" stop-color="#ffcf86"/><stop offset=".45" stop-color="#e08a24"/><stop offset="1" stop-color="#6a2a05"/></linearGradient>
-<linearGradient id="tassel" gradientUnits="userSpaceOnUse" x1="0" y1="520" x2="0" y2="592"><stop offset="0" stop-color="#d6a05a"/><stop offset="1" stop-color="#965a28" stop-opacity=".35"/></linearGradient></defs>
-<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#be8c50" stroke-opacity=".35" stroke-width="2"/>
-<path d="M250 500V520" stroke="#be8c50" stroke-width="3"/>
-<g fill="none" stroke="url(#tassel)" stroke-width="2.4" stroke-linecap="round">{threads}</g>
-<circle cx="250" cy="520" r="7.5" fill="#d9a25a"/>
-<path d="M238 446Q250 440 262 446L258 496Q250 506 242 496Z" fill="url(#imame)"/>
-{beads}</svg>'''
-
-
 def store(c):
-    return f'<p class="soon"><a href="{STORE_URL}">{c["get"]}</a></p>' if STORE_URL else f'<p class="soon">{c["soon"]}</p>'
+    """A button once the app is out; until then the same shape, without pretending to be a link."""
+    return f'<p class="store"><a href="{STORE_URL}">{c["get"]}</a></p>' if STORE_URL else f'<p class="store"><span>{c["soon"]}</span></p>'
 
 
 def picker(c):
@@ -112,9 +93,8 @@ def picker(c):
 def stop(lang, i, key):
     c, img = HOME[lang][key], f'img/{lang}/{SCREENS[key]}'
     body = picker(c) if key == 'stones' else f'<p>{c["body"]}</p>'
-    pro = f'<p class="pro">{c["pro"]}</p>' if c['pro'] else ''
-    return f'''<section class="stop" id="{key.replace('_', '-')}" data-side="{'start' if i % 2 else 'end'}" data-pass="{'front' if key in FRONT else 'back'}"><div class="frame">
-<div class="words"><h2>{c['h']}</h2><p class="sub">{c['sub']}</p>{body}{pro}</div>
+    return f'''<section class="stop" id="{key.replace('_', '-')}" data-side="{'start' if i % 2 else 'end'}"><div class="frame">
+<div class="words"><h2>{c['h']}</h2><p class="sub">{c['sub']}</p>{body}</div>
 <div class="phone"><img src="{asset(img + '-440.webp')}" srcset="{asset(img + '-440.webp')} 440w, {asset(img + '-880.webp')} 880w" sizes="(max-width: 800px) 62vw, 320px" alt="{html.escape(c['alt'])}" width="440" height="956" loading="lazy" decoding="async"></div>
 </div></section>
 '''
@@ -122,22 +102,23 @@ def stop(lang, i, key):
 
 def home(lang):
     c, f = HOME[lang], HOME[lang]['free']
-    items = lambda k: ''.join(f'<li>{x}</li>' for x in f[k])
-    main = f'''<div class="rope" aria-hidden="true"></div>
+    beads = {'free_items': ['kehribar'] * 7, 'pro_items': ['ates', 'kaplan', 'ametist', 'yesim', 'zumrut', 'sedef', 'inci']}
+    items = lambda k: ''.join(f'<li><img src="{asset(f"img/app/{b}-on.webp")}" alt="" width="26" height="26" loading="lazy"><span>{x}</span></li>' for b, x in zip(beads[k], f[k]))
+    main = f'''<div class="rope" aria-hidden="true" data-glass="{art('img/string/{}.webp')}" data-solid="{art('img/beads/{}.webp')}" data-tail="{art('img/imame/{}.webp')}"></div>
 <section class="hero"><div class="frame">
 <div class="words"><h1>{c['h1']}</h1><p class="lead">{c['lead']}</p>{store(c)}</div>
-<button class="rosary" type="button" aria-label="{c['label']}">{rosary()}
-<span class="inside"><span class="ar" lang="ar" dir="rtl">سُبْحَانَ اللّٰهِ</span><span class="n">0</span><span class="how">{c['tap']}</span></span></button>
+<button class="rosary" type="button" aria-label="{c['label']}">
+<span class="ar" lang="ar" dir="rtl">سُبْحَانَ اللّٰهِ</span><canvas data-art="" width="356" height="372"></canvas><span class="count"><span class="n">21</span> / 33</span><span class="how">{c['tap']}</span></button>
 <p class="said" role="status"></p>
 </div></section>
 {''.join(stop(lang, i, k) for i, k in enumerate(STOPS))}<section id="free"><div class="frame">
 <h2>{f['h']}</h2>
-<div class="plans"><div><h3>{f['free_h']}</h3><ul>{items('free_items')}</ul></div>
-<div><h3>{f['pro_h']}</h3><ul>{items('pro_items')}</ul><p class="pro">{f['pro_note']}</p></div></div>
+<div class="plans"><div class="plan"><h3>{f['free_h']}</h3><ul>{items('free_items')}</ul></div>
+<div class="plan pro"><h3>{f['pro_h']}</h3><ul>{items('pro_items')}</ul><p>{f['pro_note']}</p></div></div>
 <div class="stays"><h3>{f['keep_h']}</h3><p>{f['keep']}</p></div>
 </div></section>
-<section id="closing"><div class="frame"><div class="hang"></div><h2>{c['closing']['h']}</h2>{store(c)}</div></section>'''
-    script = '<noscript><style>.pick, .inside .n, .inside .how { display: none; } .rosary { pointer-events: none; }</style></noscript>\n' + ''.join(f'<script src="{asset(n)}"></script>\n' for n in ('count.js', 'rope.js'))
+<section id="closing"><div class="frame"><div class="hang"></div><h2>{c['closing']['h']}</h2>{store(c)}</div></section>'''.replace('data-art=""', '').replace('<button class="rosary"', f'<button class="rosary" data-art="{art("img/app/{}.webp")}"')
+    script = '<noscript><style>.pick, .rosary { display: none; }</style></noscript>\n' + ''.join(f'<script src="{asset(n)}"></script>\n' for n in ('sky.js', 'ring.js', 'rope.js'))
     return shell(lang, '', c['title'], c['desc'], main, script, kind='home')
 
 
