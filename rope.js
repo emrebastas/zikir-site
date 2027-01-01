@@ -32,7 +32,6 @@
   /** Points the string passes through, top to bottom. `f` marks the ones in front of a phone. */
   function route(r) {
     const p = [], go = (x, y, f = false) => p.push({ x, y, f });
-    const svg = box(document.querySelector('.rosary svg'));
     const rail = narrow.matches ? 26 : Math.max(40, box(document.querySelector('#free h2')).l / 2);
     const beside = (el) => {
       const w = box(el), n = Math.max(2, Math.round(w.h / 260));
@@ -40,7 +39,7 @@
     };
     // It starts with its own first bead, clear of the small rosary's tassel.
     if (narrow.matches) beside(document.querySelector('.hero .words'));
-    else go(svg.cx, svg.b + r * 1.6);
+    else { const f = box(document.querySelector('.phone')); go(f.cx - f.w * 0.52, f.t - r * 2.6); }
     for (const stop of document.querySelectorAll('.stop')) {
       const f = box(stop.querySelector('.phone')), over = stop.dataset.pass === 'front';
       const s = narrow.matches || stop.dataset.side === 'end' ? 1 : -1, w = f.w / 2, x = (k) => f.cx + s * k;

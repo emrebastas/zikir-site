@@ -47,6 +47,7 @@ a:hover { color: var(--amber); }
 #adhkar { --from: #23285f; --to: #30295f; }
 #stones { --from: #30295f; --to: #3c2c62; }
 #free { --from: #3c2c62; --to: #5c3a68; }
+.words p { text-wrap: balance; }
 .words, .phone, .rosary, #free .frame { position: relative; z-index: 2; }
 
 .hero .frame { display: grid; grid-template-columns: 1.08fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; padding-block: 16px 72px; }
