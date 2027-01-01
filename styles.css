@@ -169,7 +169,8 @@ a:hover { color: var(--amber); }
   .store { margin-top: 24px; }
   .stop h2 { font-size: 32px; }
   .stop .frame { grid-template-columns: minmax(0, 1fr); gap: 168px; padding-block: 92px 92px; }
-  #close-up .frame { padding-top: 190px; }
+  #close-up .frame { gap: 64px; padding-top: 72px; }
+  #close-up .words { margin-inline-start: 0; padding-inline-start: 0; }
   .stop[data-side="start"] .phone { order: 0; }
   .phone { width: min(60vw, 280px); }
   .pick fieldset { grid-template-columns: repeat(3, 1fr); gap: 20px 8px; }

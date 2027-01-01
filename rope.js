@@ -2,6 +2,7 @@
 // lights up and slides down the string, like a bead pulled by hand. The imame at its end swings a little.
 (() => {
   const COUNT = 99, TURNS = 16;
+  const END = 0.9397, SLOPE = 0.56; // where the string leaves the screen in img/*/yakin, and how steeply
   const main = document.querySelector('main'), rope = main.querySelector('.rope');
   const still = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 800px)');
   const clear = ['kehribar', 'ates', 'ametist', 'yesim', 'zumrut']; // glass: the string shows through, drawn for 16 directions
@@ -26,14 +27,20 @@
   function route(r) {
     const p = [], go = (x, y) => p.push({ x, y }), W = main.clientWidth, slim = narrow.matches, rail = 27;
     const down = (x, t, b, sway) => { for (let y = t; y <= b; y += 30) go(x + sway * Math.sin((y - t) / (slim ? 88 : 150)), y); };
-    const words = (el, lead = 62) => { const w = box(el); if (!p.length) { go(-r * 3, w.t - 150); go(rail - 4, w.t - 96); } down(rail, w.t - lead, w.b + 62, 2.5); }; // it comes in from the edge of the page
+    const words = (el, lead = 62) => { const w = box(el); down(rail, w.t - lead, w.b + 62, 2.5); };
     for (const stop of document.querySelectorAll('.stop')) {
       const f = box(stop.querySelector('.phone')), s = slim || stop.dataset.side === 'end' ? 1 : -1;
+      if (!p.length) {
+        // It begins as the string on the first phone's screen: same end, same slope, then it swings down and under the phone.
+        const e = box(stop.querySelector('.phone img')), y = e.t + e.h * END, low = f.b + r * (slim ? 5 : 4.6), out = Math.min(W - f.r - r - 8, (low - y) * 0.62) + f.r - e.r;
+        const a = [e.r, y], b = [e.r + out * 1.05, y + out * 1.05 * SLOPE], c = [e.r + out * 1.45, low], d = [e.r - out * 0.35, low];
+        for (let i = 0; i <= 40; i++) { const t = i / 40, u = 1 - t, m = (k) => u * u * u * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t * t * t * d[k]; go(m(0), m(1)); }
+        continue;
+      }
       if (slim) words(stop.querySelector('.words'));
       // An oval around the phone, set towards the outer side: the string dips behind the corners and bows out beside it.
       const room = (s > 0 ? W - f.r : f.l) - 2 * r - 6, bow = Math.max(r * 0.35, Math.min(room, f.w * 0.3)), x0 = f.cx + s * f.w * 0.16, rx = f.w * 0.34 + bow, ry = f.h / 2 + r * 2.5;
-      if (!p.length) go(f.cx, f.t + f.h * 0.16); // on a wide page it comes out from behind the first phone
-      for (let a = p.length === 1 ? -42 : -90; a <= 90; a += 6) go(x0 + s * rx * Math.cos(a * Math.PI / 180), f.cy + ry * Math.sin(a * Math.PI / 180));
+      for (let a = -90; a <= 90; a += 6) go(x0 + s * rx * Math.cos(a * Math.PI / 180), f.cy + ry * Math.sin(a * Math.PI / 180));
     }
     const end = box(document.querySelector('.hang')), last = end.b - tailScale(r) * 0.7 - 36;
     if (slim) { words(document.querySelector('#free .frame'), -40); down(end.cx, end.t + (last - end.t) * 0.66, last, 0); }
@@ -54,8 +61,7 @@
       need -= Math.hypot(b.x - a.x, b.y - a.y);
     }
     q.push(points.at(-1));
-    const inside = Math.max(0, q.findIndex((v) => v.x >= edge)); // the way in may start outside
-    q.forEach((v, i) => { if (i >= inside) v.x = Math.min(Math.max(v.x, edge), W - edge); });
+    q.forEach((v) => { v.x = Math.min(Math.max(v.x, edge), W - edge); });
     const n = Math.round(soft / STEP);
     for (let pass = 0; pass < 3; pass++) {
       const sx = [0], sy = [0];
@@ -91,7 +97,7 @@
     }
     path = curve(route(r), r + 4, slim ? 44 : 62);
     const phone = box(document.querySelector('.phone'));
-    from = path.find((v) => (slim ? v.x >= r + 4 : v.x > phone.r - r || v.y < phone.t - r)).s;
+    from = path.find((v) => v.x > phone.r + r * 1.2 || v.y > phone.b + r * 1.2).s;
     const all = path.at(-1).s - from;
     slide = Math.min(r * 1.5, (all / COUNT - 2 * r) * 0.7); gap = (all - slide) / (COUNT - 1);
     const k = tailScale(r), e = path.at(-1);

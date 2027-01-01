@@ -8,6 +8,10 @@ window.checkRope = async (langs = ['', 'tr/', 'fr/', 'id/'], sizes = [[320, 640]
     f.src = `/${lang}`;
     document.body.append(f);
     await new Promise((r) => { f.onload = r; });
+    for (let i = 0; i < 4 && !f.contentWindow.rope?.beads[0].at.length; i++) { // the small local server sometimes drops a file
+      await wait(300);
+      if (!f.contentWindow.rope) { f.contentWindow.location.reload(); await new Promise((r) => { f.onload = r; }); }
+    }
     const win = f.contentWindow, d = f.contentDocument;
     await d.fonts.ready;
     if (zoom !== 1) for (const el of d.querySelectorAll('h1,h2,h3,p,li,label span')) el.style.fontSize = `${parseFloat(win.getComputedStyle(el).fontSize) * zoom}px`;
