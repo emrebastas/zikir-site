@@ -3,13 +3,15 @@
 Kaynak uygulamanın kendisi ve mağaza görselleri: tek bir tespih, akşamdan gün doğumuna. Başka sitelerle karşılaştırma yapılmadı.
 
 - **Zemin:** her bölüm bir üsttekinin bittiği renkte başlar: `#04130f`, `#0b4334`, `#0c3350`, `#0d2354`, `#23285f`, `#30295f`, `#3c2c62`, `#5c3a68`, kapanışta `#8e5262`, `#d98d5d`, `#e59a5c`. Metin sayfalarında `--deep` ile `--ground`.
-- **Yazı rengi:** `--ink #fbf6ea`, ikincil yazı onun %80'i, kehribar `--amber #ffc067` (odak, seçili taş, "yakında"). Gün doğumunda koyu mor `#24102c`. En düşük kontrast 5,2:1.
+- **Yazı rengi:** `--ink #fbf6ea`, ikincil yazı onun %80'i, kehribar `--amber #ffc067` (odak, seçili taş, "yakında"). Gün doğumunda koyu mor `#24102c`. En ışıklı noktada en düşük kontrast 4,7:1.
 - **Yazı:** Manrope (bütün Latin metin), Amiri (yalnız Arapça). Başlıklar 600 kalınlıkta. Sayı, ardından gelen sözcükten ayrılmaz (`build.py` yapar).
-- **İp (`rope.js`):** 99 tane, sayfanın boyu ne olursa olsun. Taneler mağaza görsellerinin motoruyla çizildi (`img/beads`). Hiçbir tane yazıya ya da ekrandaki içeriğe değmez; yalnız yakın plan ve namaz telefonunun alt kenarının önünden geçer. Ayetin önüne hiçbir şey gelmez. Yerleşim değişince `check-rope.js` ile ölçülür.
-- **Hareket:** kaydırdıkça taneler yanar, dokununca halka sayar. Başka hareket yok. "Hareketi Azalt" açıksa ipin hepsi yanıktır.
-- **Telefonlar:** uygulamanın gerçek ekranları, dik, tam karşıdan, her dilde kendi ekranı. Pro olan özelliğin altında bunu söyleyen satır durur.
-- **Şekil:** kart, süs ve büyük harfli etiket yok.
-- **Metin:** uzun tire yok, uygulamada olmayan özellik yazılmaz, fiyat yazılmaz. Başlık, alt satır ve Pro satırları mağaza görselleriyle aynıdır.
+- **Gökyüzü (`sky.js`):** uygulamadaki ışık dalgaları ve bir kutup noktasının çevresinde yavaşça dönen yıldızlar. Yazının, özellikle Arapçanın arkasına yıldız çizilmez (harfin noktası gibi durur). WebGL yoksa ya da kaybolursa düz renk geçişi görünür.
+- **Halka (`ring.js`):** uygulamadaki halkanın aynısı: dikey oval, yaylı dönüş, sarkaç gibi sallanan püskül; taneler uygulamanın kendi çizim koduyla üretildi (`img/app`). 21'den başlar, mağazadaki ilk kare gibi.
+- **İp (`rope.js`):** 99 cam tane, sayfanın boyu ne olursa olsun; mağaza görsellerinin motoruyla çizildi (`img/string`, sondaki imame `img/imame`). Telefonların arkasından geçer, köşe yapmaz. Hiçbir tane yazıya değmez. Yerleşim değişince `check-rope.js` ile ölçülür.
+- **Hareket:** dokununca halka döner; kaydırdıkça taneler yanıp ipte kayar, imame hafifçe sallanır; gökyüzü çok yavaş akar. "Hareketi Azalt" açıksa hepsi durur, ipin taneleri baştan yanıktır.
+- **Telefonlar:** uygulamanın gerçek ekranları, dik, tam karşıdan, her dilde kendi ekranı. Neyin Pro olduğu yalnız "Ücretsiz / Pro" bölümünde ve taş seçiminde yazar (Emre, 2027-01-01).
+- **Şekil:** kart yalnız "Ücretsiz / Pro" bölümünde. Süs ve büyük harfli etiket yok.
+- **Metin:** uzun tire yok, uygulamada olmayan özellik yazılmaz, fiyat yazılmaz. Başlık ve alt satırlar mağaza görselleriyle aynıdır.
 
 ## Çalıştırmak
 - Metinler `content/` içindedir. Değiştirince `python3 build.py`, sonra `python3 check.py`.
