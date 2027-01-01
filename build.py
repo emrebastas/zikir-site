@@ -2,8 +2,8 @@
 import hashlib, html, math, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-BASE = '/zikir-site'  # '' once the site has its own domain
-SITE = 'https://emrebastas.github.io' + BASE
+BASE = ''
+SITE = 'https://amberlume.emrebastas.com' + BASE
 MAIL = '<a href="mailto:hi@emrebastas.com">hi@emrebastas.com</a>'
 EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'
 REFUND = 'https://reportaproblem.apple.com'
