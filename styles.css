@@ -31,9 +31,9 @@ a:hover { color: var(--amber); }
 .skip:focus { inset-inline-start: 12px; }
 
 .site-header .frame { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
-.brand { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
+.brand { padding-block: 8px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
 .langs { display: flex; margin-inline-end: -10px; }
-.langs a { padding: 10px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none; }
+.langs a { min-width: 44px; padding: 10px; text-align: center; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none; }
 .langs a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--amber); }
 
 /* Home: one string from dusk to sunrise. Each section starts in the color the one above ends in. */
@@ -49,13 +49,14 @@ a:hover { color: var(--amber); }
 #free { --from: #3c2c62; --to: #5c3a68; }
 .words, .phone, .rosary, #free .frame { position: relative; z-index: 2; }
 
-.hero .frame { display: grid; grid-template-columns: 1fr minmax(0, 520px); gap: clamp(32px, 6vw, 88px); align-items: center; padding-block: 16px 72px; }
-.hero h1 { font-size: clamp(38px, 5.4vw, 68px); line-height: 1.05; }
-.keep { white-space: nowrap; }
+.hero .frame { display: grid; grid-template-columns: 1.08fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; padding-block: 16px 72px; }
+.hero h1 { font-size: clamp(36px, 4.7vw, 60px); line-height: 1.07; }
+.keep { display: inline-block; }
+.nb { white-space: nowrap; }
 .hero .lead { margin-top: 20px; max-width: 30em; color: var(--soft); font-size: 19px; line-height: 1.55; }
 .soon { margin-top: 28px; font-weight: 650; color: var(--amber); }
 .soon a { display: inline-flex; align-items: center; min-height: 52px; padding-inline: 26px; border-radius: 99px; background: var(--amber); color: #2b1405; text-decoration: none; }
-.rosary { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.rosary { container-type: inline-size; display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 .rosary:focus-visible { border-radius: 32px; }
 .rosary svg { display: block; width: 100%; height: auto; overflow: visible; }
 .rosary .lit { opacity: 0; transition: opacity 0.22s; }
@@ -63,8 +64,8 @@ a:hover { color: var(--amber); }
 .rosary .b { transform-box: fill-box; transform-origin: center; transition: transform 0.22s; }
 .rosary .now { transform: scale(1.28); }
 .inside { position: absolute; inset: 0 0 16.67%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.inside .ar { font: 400 clamp(30px, 8.4vw, 50px)/1.5 Amiri, serif; }
-.inside .n { font-size: clamp(52px, 14vw, 88px); line-height: 1.05; font-weight: 300; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.inside .ar { font: 400 10.6cqi/1.5 Amiri, serif; }
+.inside .n { font-size: 17.5cqi; line-height: 1.05; font-weight: 300; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .inside .how { margin-top: 6px; color: var(--soft); font-size: 15px; }
 .said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -95,7 +96,7 @@ a:hover { color: var(--amber); }
 .phone::after { content: ""; position: absolute; top: calc(9px + 1.35%); left: 50%; width: 27%; height: 3.6%; border-radius: 99px; background: #000; transform: translateX(-50%); }
 #home-screen .phone::after { content: none; } /* this screen shows its own Dynamic Island */
 
-.pick fieldset { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 12px; margin: 24px 0 0; padding: 0; border: 0; }
+.pick fieldset { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 4px 16px; margin: 24px 0 0; padding: 0; border: 0; }
 .pick legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .pick label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; font-size: 15px; line-height: 1.3; font-weight: 600; cursor: pointer; }
 .pick input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
@@ -109,8 +110,8 @@ a:hover { color: var(--amber); }
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(40px, 6vw, 88px); margin-top: 48px; }
 .plans ul { margin-top: 16px; padding: 0; list-style: none; }
 .plans li { padding-block: 11px; border-top: 1px solid var(--line); line-height: 1.45; }
-#free .keep { white-space: normal; margin-top: 56px; max-width: 40em; }
-#free .keep p { margin-top: 10px; color: var(--soft); }
+#free .stays { margin-top: 56px; max-width: 40em; }
+#free .stays p { margin-top: 10px; color: var(--soft); }
 
 /* Sunrise. The tassel hangs in the changing light; words sit where the sky is already bright. */
 .home #closing { background: linear-gradient(#5c3a68, #8e5262 30%, #d98d5d 62%, #e59a5c); color: #24102c; text-align: center; }
@@ -120,6 +121,9 @@ a:hover { color: var(--amber); }
 #closing .soon { margin-top: 16px; color: inherit; font-size: 19px; }
 #closing .soon a { background: #24102c; color: #fbf6ea; }
 .home .site-footer { padding-top: 8px; background: #e59a5c; color: #24102c; }
+.home .site-footer :focus-visible, #closing :focus-visible { outline-color: #24102c; }
+.home main { flex: none; }
+.home .site-footer { flex: 1; }
 .home .site-footer a { color: inherit; text-decoration-color: currentColor; }
 .home .site-footer .frame > div { border-color: rgba(36, 16, 44, 0.3); }
 
@@ -141,16 +145,17 @@ a:hover { color: var(--amber); }
 .site-footer p { padding-block: 10px; }
 
 @media (max-width: 800px) {
-  .langs a { padding-inline: 8px; }
   .hero .frame { grid-template-columns: minmax(0, 1fr); gap: 60px; padding-block: 0 24px; }
   .rosary { order: -1; width: min(100%, 380px); margin-inline: auto; }
   .hero .words, .stop .words, #free .frame { padding-inline-start: 56px; }
   .hero .words { margin-inline-start: calc(-1 * var(--gutter)); }
   .stop .frame { grid-template-columns: minmax(0, 1fr); gap: 88px; padding-block: 48px 52px; }
+  .stop h2, #free h2 { font-size: 30px; }
+  #close-up .frame { padding-top: 88px; }
   .stop .words { margin-inline-start: calc(-1 * var(--gutter)); }
   .stop[data-side="start"] .phone { order: 0; }
   .phone { width: min(62vw, 290px); }
-  .pick fieldset { gap: 20px 8px; }
+  .pick fieldset { grid-template-columns: repeat(3, 1fr); gap: 20px 8px; }
   .pick label { flex-direction: column; align-items: flex-start; }
   #free .frame { padding-block: 56px; }
   .plans { grid-template-columns: 1fr; margin-top: 32px; }

@@ -134,16 +134,16 @@ def home(lang):
 <h2>{f['h']}</h2>
 <div class="plans"><div><h3>{f['free_h']}</h3><ul>{items('free_items')}</ul></div>
 <div><h3>{f['pro_h']}</h3><ul>{items('pro_items')}</ul><p class="pro">{f['pro_note']}</p></div></div>
-<div class="keep"><h3>{f['keep_h']}</h3><p>{f['keep']}</p></div>
+<div class="stays"><h3>{f['keep_h']}</h3><p>{f['keep']}</p></div>
 </div></section>
 <section id="closing"><div class="frame"><div class="hang"></div><h2>{c['closing']['h']}</h2>{store(c)}</div></section>'''
-    script = '<noscript><style>.pick { display: none; }</style></noscript>\n' + ''.join(f'<script src="{asset(n)}"></script>\n' for n in ('count.js', 'rope.js'))
+    script = '<noscript><style>.pick, .inside .n, .inside .how { display: none; } .rosary { pointer-events: none; }</style></noscript>\n' + ''.join(f'<script src="{asset(n)}"></script>\n' for n in ('count.js', 'rope.js'))
     return shell(lang, '', c['title'], c['desc'], main, script, kind='home')
 
 
 def write(path, text):
-    # A number stays with its word. Only visible text: markup uses spaces between numbers too.
-    text = re.sub(r'>[^<]+', lambda m: re.sub(r'(?<![\w.])(\d+) (?=\w)', '\\1\u00a0', m[0]), text)
+    # A number stays with its word, and a name like Al-Ikhlas is not broken at its hyphen. Only visible text: markup uses spaces between numbers too.
+    text = re.sub(r'>[^<]+', lambda m: re.sub(r'\b((?:[Aa]l|An|eyes|iPhone)-\w+)', r'<span class="nb">\1</span>', re.sub(r'(?<![\w.])(\d+) (?=\w)', '\\1\u00a0', m[0])), text)
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w', encoding='utf-8').write(text)

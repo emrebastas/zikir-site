@@ -26,6 +26,9 @@
     return { l: r.left - m.left, r: r.right - m.left, t: r.top - m.top, b: r.bottom - m.top, w: r.width, h: r.height, cx: (r.left + r.right) / 2 - m.left };
   };
 
+  const TAIL = 146; // from the imame's top to the tassel's end, before scaling
+  const tailScale = (r) => Math.max(0.8, r / 22);
+
   /** Points the string passes through, top to bottom. `f` marks the ones in front of a phone. */
   function route(r) {
     const p = [], go = (x, y, f = false) => p.push({ x, y, f });
@@ -35,8 +38,9 @@
       const w = box(el), n = Math.max(2, Math.round(w.h / 260));
       for (let i = 0; i <= n; i++) go(rail, w.t + w.h * i / n);
     };
-    go(svg.cx, svg.t + svg.h * 0.985);
-    if (narrow.matches) { go(rail + r * 3, svg.b + r * 0.8); beside(document.querySelector('.hero .words')); }
+    // It starts with its own first bead, clear of the small rosary's tassel.
+    if (narrow.matches) beside(document.querySelector('.hero .words'));
+    else go(svg.cx, svg.b + r * 1.6);
     for (const stop of document.querySelectorAll('.stop')) {
       const f = box(stop.querySelector('.phone')), over = stop.dataset.pass === 'front';
       const s = narrow.matches || stop.dataset.side === 'end' ? 1 : -1, w = f.w / 2, x = (k) => f.cx + s * k;
@@ -61,8 +65,9 @@
     }
     beside(document.querySelector('#free .frame'));
     const end = box(document.querySelector('.hang'));
-    go(end.cx - Math.min(120, end.w / 4), end.t + end.h * 0.22);
-    go(end.cx, end.t + end.h * 0.52);
+    const last = end.b - TAIL * tailScale(r) - r - 40; // leaves the same room under the tassel at every size
+    go(end.cx - Math.min(120, end.w / 4), (end.t + last) / 2);
+    go(end.cx, last);
     return p;
   }
 
@@ -106,7 +111,7 @@
       threads += `<path d="M0 74Q${Math.sin(f * 0.15) * 36} 110 ${Math.sin(f * 0.42) * n} ${74 + Math.cos(f * 0.42) * n}"/>`;
     }
     back.querySelector('svg').insertAdjacentHTML('beforeend',
-      `<g transform="translate(${x} ${y + r}) scale(${Math.max(0.8, r / 22)})"><path d="M0 0V74" class="cord"/><path d="M-12 0Q0 -6 12 0L8 50Q0 60 -8 50Z" class="imame"/><g class="tassel">${threads}</g><circle cy="74" r="7.5" class="knot"/></g>`);
+      `<g transform="translate(${x} ${y + r}) scale(${tailScale(r)})"><path d="M0 0V74" class="cord"/><path d="M-12 0Q0 -6 12 0L8 50Q0 60 -8 50Z" class="imame"/><g class="tassel">${threads}</g><circle cy="74" r="7.5" class="knot"/></g>`);
   };
 
   function layout() {
@@ -117,17 +122,19 @@
       r = Math.min(narrow.matches ? 16 : 32, Math.max(13, 0.3 * pts.at(-1).s / COUNT));
     }
     pts = curve(route(r), r + 3);
-    const gap = (pts.at(-1).s - r * 2) / COUNT;
+    const gap = pts.at(-1).s / (COUNT - 1);
     draw(back, pts, Math.max(1.5, r / 13));
     draw(front, pts, Math.max(1.5, r / 13));
     let i = 0;
     beads.forEach((b, n) => {
-      const s = r * 2 + gap * (n + 1);
+      const s = gap * n;
       while (i < pts.length - 2 && pts[i + 1].s < s) i++;
       const u = pts[i], v = pts[i + 1], k = Math.min(1, (s - u.s) / (v.s - u.s || 1));
-      b.x = u.x + (v.x - u.x) * k; b.y = u.y + (v.y - u.y) * k; b.r = r; b.layer = u.f ? 'front' : 'back';
+      b.x = u.x + (v.x - u.x) * k; b.y = u.y + (v.y - u.y) * k; b.r = r;
+      // A bead the front string touches belongs in front too, or the string would be drawn across it.
+      b.layer = pts.some((p) => p.f && Math.abs(p.s - s) < r + 2) ? 'front' : 'back';
       b.el.style.cssText = `width:${2 * r}px;height:${2 * r}px;transform:translate(${b.x - r}px,${b.y - r}px)`;
-      const home = u.f ? front : back;
+      const home = b.layer === 'front' ? front : back;
       if (b.el.parentNode !== home) home.append(b.el);
     });
     tail(pts.at(-1).x, pts.at(-1).y, r);
@@ -145,12 +152,17 @@
   }
   const soon = () => { if (!waiting) { waiting = true; requestAnimationFrame(light); } };
 
+  let stone = 'kehribar';
   async function setStone(name) {
     const src = document.querySelector(`input[name="stone"][value="${name}"]`).parentNode.querySelector('img').getAttribute('src');
     const img = new Image();
     img.src = src;
-    await img.decode();
+    try { await img.decode(); } catch { // could not be loaded: keep the beads and the choice as they were
+      document.querySelector(`input[name="stone"][value="${stone}"]`).checked = true;
+      return;
+    }
     if (document.querySelector('input[name="stone"]:checked').value !== name) return; // another one was picked meanwhile
+    stone = name;
     for (const b of beads) b.el.lastChild.src = src;
     for (const b of document.querySelectorAll('.b .lit')) b.setAttribute('href', src);
   }

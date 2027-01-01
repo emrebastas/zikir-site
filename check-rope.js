@@ -1,5 +1,5 @@
 // Paste into the console of the local page. Opens every language at every width and measures the string:
-// beads over text, beads over the picture on a phone's screen, beads or content outside the page.
+// beads over text, beads over the picture on a phone's screen, back beads crossed by the front string, room under the tassel, beads or content outside the page.
 window.checkRope = async (langs = ['', 'tr/', 'fr/', 'id/'], sizes = [[320, 640], [375, 812], [768, 1024], [1024, 768], [1440, 900]], zoom = 1) => {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms)), out = [];
   for (const lang of langs) for (const [w, h] of sizes) {
@@ -24,10 +24,14 @@ window.checkRope = async (langs = ['', 'tr/', 'fr/', 'id/'], sizes = [[320, 640]
       const x = b.x + top.left, y = b.y + top.top;
       return Math.hypot(x - Math.min(Math.max(x, r.left), r.right), y - Math.min(Math.max(y, r.top), bottom)) < b.r - 1;
     };
+    const line = d.querySelector('.rope.front path'), front = [];
+    for (let s = 0, n = line.getTotalLength(); s < n; s += 4) front.push(line.getPointAtLength(s));
+    const crossed = beads.filter((b) => b.layer === 'back' && front.some((p) => Math.hypot(p.x - b.x, p.y - b.y) < b.r - 2)).length;
+    const knot = d.querySelector('.rope .tassel').getBoundingClientRect(), tassel = Math.round(d.querySelector('#closing h2').getBoundingClientRect().top - knot.bottom);
     const over = [...new Set(beads.flatMap((b) => text.filter(([r]) => hits(b, r)).map((t) => t[1])))];
     out.push([lang || 'en/', w, 'beads', beads.length, 'd', Math.round(beads[0].r * 2), 'overText', over.length ? over : 0,
       'overScreen', beads.filter((b) => b.layer === 'front' && screens.some((r) => hits(b, r, r.bottom - r.height * 0.06))).length,
-      'outside', beads.filter((b) => b.x < b.r || b.x > top.width - b.r).length, 'scrollX', d.documentElement.scrollWidth - w].join(' '));
+      'outside', beads.filter((b) => b.x < b.r || b.x > top.width - b.r).length, 'crossed', crossed, 'tassel', tassel, 'scrollX', d.documentElement.scrollWidth - w].join(' '));
     f.remove();
   }
   return out;

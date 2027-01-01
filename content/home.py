@@ -8,7 +8,7 @@ HOME = {
     'en': dict(
         title='Amberlume: a calm dhikr counter for iPhone',
         desc='Prayer beads on your iPhone. No ads, no account, works offline.',
-        h1='Prayer beads, one tap at a time',
+        h1='Prayer beads, <span class="keep">one tap at a time</span>',
         lead='Amberlume is a calm dhikr counter for iPhone. No ads, no account, and it works offline.',
         soon='Coming soon on the App Store', get='Download on the App Store',
         tap='Tap to count', label='Tap to count one Subhanallah',
@@ -49,7 +49,7 @@ HOME = {
     'tr': dict(
         title='Amberlume: iPhone için sakin bir zikirmatik',
         desc='iPhone’unda tespih. Reklam yok, hesap yok, internetsiz çalışır.',
-        h1='Tespihin, <span class="keep">tane tane</span> elinde',
+        h1='Tespihin, <span class="keep">tane tane elinde</span>',
         lead='Amberlume, iPhone için sakin bir zikirmatik. Reklam yok, hesap yok, internetsiz çalışır.',
         soon='Yakında App Store’da', get='App Store’dan indir',
         tap='Saymak için dokun', label='Bir Sübhânallâh saymak için dokun',
@@ -90,7 +90,7 @@ HOME = {
     'fr': dict(
         title='Amberlume : un compteur de dhikr apaisant pour iPhone',
         desc='Un chapelet sur ton iPhone. Sans publicité, sans compte, même hors ligne.',
-        h1='Ton chapelet, perle après perle',
+        h1='Ton chapelet, <span class="keep">perle après perle</span>',
         lead='Amberlume est un compteur de dhikr apaisant pour iPhone. Sans publicité, sans compte, même hors ligne.',
         soon='Bientôt sur l’App Store', get='Télécharger sur l’App Store',
         tap='Touche pour compter', label='Touche pour compter un Soubhanallah',
@@ -103,7 +103,7 @@ HOME = {
                          pro='Avec Pro : bouton +1, compteur en direct, 3 widgets et ce thème',
                          alt='Écran d’accueil avec les widgets Amberlume et le compteur dans la Dynamic Island'),
         prayer=dict(h='Tes prières et ton tasbih', sub='Horaires de prière et rappel du tasbih',
-                    body='Les horaires sont calculés sur ton iPhone pour ta ville, même hors ligne. Après la prière : 33 Soubhanallah, 33 Al hamdoulillah, 33 Allahou akbar, puis l’invocation.',
+                    body='Les horaires sont calculés sur ton iPhone pour ta ville, même hors ligne. Après la prière : 33 Soubhanallah, 33 Al hamdoulillah, 33 Allahou akbar, puis l’invocation.',
                     pro='Avec Pro : rappels pour les cinq prières',
                     alt='Horaires de prière à Paris avec les rappels'),
         adhkar=dict(h='Matin et soir, tes invocations', sub='Arabe et translittération, étape par étape',
@@ -131,7 +131,7 @@ HOME = {
     'id': dict(
         title='Amberlume: penghitung zikir yang tenang untuk iPhone',
         desc='Tasbih di iPhone-mu. Tanpa iklan, tanpa akun, bisa dipakai tanpa internet.',
-        h1='Tasbihmu, butir demi butir',
+        h1='Tasbihmu, <span class="keep">butir demi butir</span>',
         lead='Amberlume adalah penghitung zikir yang tenang untuk iPhone. Tanpa iklan, tanpa akun, dan bisa dipakai tanpa internet.',
         soon='Segera hadir di App Store', get='Unduh di App Store',
         tap='Ketuk untuk menghitung', label='Ketuk untuk menghitung satu Subhanallah',
